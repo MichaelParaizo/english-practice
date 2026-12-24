@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>English Practice</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#01060a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English">
+<style>
+:root{color-scheme:dark;--bg:#01060a;--card:#0c161b;--line:#22343a;--ink:#f4faf8;--soft:#93a5ab;--green:#2ee88a;--mint:#6ff2bd;--warn:#ffc46b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.45 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;background:radial-gradient(90% 45% at 65% 48%,#04201f 0,transparent 75%),var(--bg);overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#app{height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:10px 12px}
+h1{font-size:21px;font-weight:600;margin:0;display:flex;gap:12px;justify-content:center;align-items:center}
+h1 span span{color:var(--mint)}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bars{color:var(--green)}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}
+#chips button{flex:none;border:1px solid var(--line);border-radius:22px;padding:0 15px;font-size:15px;color:var(--soft)}
+#chips [aria-pressed=true]{border-color:var(--green);color:var(--ink);background:#0a2a1f}
+#log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;margin-right:24px}
+.row>button{width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--green);padding:0}
+.bot{justify-self:start;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(20deg,var(--green),#26383e 45%) border-box;border:1px solid transparent;border-radius:18px;padding:13px 17px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;max-width:82%;background:#0a3326;border-radius:18px;padding:11px 16px;overflow-wrap:anywhere}
+.read{border:1px solid var(--line);background:#071014;border-radius:18px;padding:16px 18px;font-size:20px;line-height:1.6;white-space:pre-wrap}
+.read small,.fix small{display:block;font-size:14px;line-height:1.4;color:var(--soft);margin-bottom:6px}
+.fix{align-self:flex-end;max-width:90%;border:1px solid #5b4a2a;background:#17130b;border-radius:18px;padding:12px 16px}
+.fix b{font-weight:600;color:var(--mint)}
+.fix p{margin:4px 0 0;font-size:15px;color:#c9d3d2}
+.err{color:var(--warn);font-size:15px;text-align:center;padding:0 12px}
+footer{position:relative;text-align:center;padding:4px 16px 14px}
+#wave{position:absolute;left:0;top:0;width:100%;height:150px;pointer-events:none}
+#mic{position:relative;width:112px;height:112px;margin:19px auto 14px;border-radius:50%;display:grid;place-items:center;border:4px solid var(--green);background:radial-gradient(circle,#01090a 35%,#04301f);box-shadow:0 0 34px #18d97a66,inset 0 0 22px #18d97a55;transition:transform .15s}
+#mic[data-s=thinking]{border-color:#3a5a55;border-top-color:var(--mint);animation:spin 1s linear infinite}
+#mic[data-s=thinking] svg{animation:spin 1s linear infinite reverse}
+#mic[data-s=speaking]{border-color:#3fd9e8;box-shadow:0 0 34px #3fd9e866,inset 0 0 22px #3fd9e844}
+@keyframes spin{to{rotate:360deg}}
+#status{color:var(--soft);margin:0;min-height:25px}
+#typeBtn{color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#typeForm{display:flex;gap:8px;margin-top:6px}
+input,select{width:100%;height:48px;background:#0a1317;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.go{flex:none;background:var(--green);color:#00170c;font-weight:600;border-radius:12px;padding:0 20px;min-height:48px}
+#panel{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:2;padding:calc(18px + env(safe-area-inset-top)) 20px 32px}
+#panel>div{max-width:480px;margin:auto}
+h2{font-size:26px;line-height:1.15;margin:8px 0 14px}
+h3{font-size:18px;margin:30px 0 8px}
+label{display:block;margin:18px 0 6px}
+ol{padding-left:22px;color:#c9d3d2}
+li{margin:6px 0}a{color:var(--mint)}
+.note{font-size:15px;color:var(--soft)}
+.check{display:flex;gap:12px;align-items:center}.check input{width:22px;height:22px;accent-color:var(--green)}
+#panel .go{width:100%;margin-top:22px}
+#errors{list-style:none;padding:0}#errors li{border-top:1px solid var(--line);padding:10px 0;margin:0}#errors s{color:var(--soft)}
+@media(max-height:640px){#mic{width:88px;height:88px;margin:12px auto 8px}#wave{height:112px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <button id="restart" aria-label="Nova conversa"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <h1><svg class="bars" width="30" height="28" viewBox="0 0 30 28"><path d="M2 12v4M8.500 8v12M15 2v24M21.500 8v12M28 12v4"/></svg><span>English <span>Practice</span></span></h1>
+    <button id="gear" aria-label="Ajustes"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
+  </header>
+  <div id="chips" role="group" aria-label="Tipo de treino"></div>
+  <main id="log" aria-live="polite"></main>
+  <footer>
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <button id="mic" data-s="idle" aria-label="Falar"><svg width="44" height="44" viewBox="0 0 24 24"><rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/></svg></button>
+    <p id="status" aria-live="polite">Toque para falar</p>
+    <button id="typeBtn">Prefiro digitar</button>
+    <form id="typeForm" hidden><input id="typed" aria-label="Sua mensagem em inglês" placeholder="Type in English..." autocomplete="off"><button class="go">Enviar</button></form>
+  </footer>
+</div>
+
+<div id="panel" hidden><div>
+  <h2 id="ptitle">Conecte o seu Gemini</h2>
+  <form id="setup">
+    <ol id="steps">
+      <li>Abra o <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> e entre com sua conta Google.</li>
+      <li>Crie uma chave de API, sem ativar cobrança.</li>
+      <li>Copie a chave e cole aqui embaixo.</li>
+    </ol>
+    <label for="key">Chave de API do Gemini</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false">
+    <p class="note">A chave fica salva só neste navegador e é enviada apenas ao Google.</p>
+    <label for="level">Seu nível falando</label>
+    <select id="level"><option value="beginner (A2)">Iniciante</option><option value="intermediate (B1)">Intermediário</option><option value="upper-intermediate (B2)">Avançando</option></select>
+    <label for="rate">Velocidade da voz</label>
+    <select id="rate"><option value="0.8">Devagar</option><option value="0.95">Normal</option><option value="1.1">Rápida</option></select>
+    <label class="check"><input id="auto" type="checkbox"> Conversa contínua: voltar a ouvir sozinho depois da resposta</label>
+    <button class="go">Salvar e praticar</button>
+  </form>
+  <section id="errBox" hidden><h3>Correções recentes</h3><p class="note">O professor usa esta lista para retomar seus pontos fracos.</p><ul id="errors"></ul><button id="clearErr">Apagar lista</button></section>
+</div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('ep_'+k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem('ep_'+k,JSON.stringify(v))}catch{}};
+
+// Tentados nesta ordem: se um atinge o limite gratuito ou sai do ar, usa o próximo.
+const MODELS=['gemini-3.8-flash','gemini-helium','gemini-3.5-flash-lite'];
+const MODES=[
+ ['Conversa livre',"Let’s practice English.\nWhat did you do today?",'Free conversation about whatever the student wants.'],
+ ['Ler em voz alta',"Let’s read together.\nWhat topic do you like?",'Reading practice. Put a short text of 50 to 90 words in "reading" about the topic the student wants. They read it aloud. Then comment on what was read wrong or skipped, ask one question about the text, and later offer a new text.'],
+ ['Entrevista',"Welcome to the interview.\nTell me about yourself.",'Job interview simulation for a QA / test automation position. You are the interviewer. Ask one realistic question at a time and react to the answers.'],
+ ['Dia a dia',"Hi! You are at a coffee shop.\nWhat would you like?",'Role-play everyday situations: coffee shop, airport, hotel, doctor, small talk. Change the scene when one is finished.'],
+ ['Reunião de TI',"Good morning, team.\nWhat are you working on?",'Role-play a daily stand-up with an international software team. You are a teammate. Use vocabulary about bugs, tests, releases and deadlines.']
+];
+const cfg=Object.assign({key:'',level:'intermediate (B1)',rate:'0.95',auto:true},load('cfg',{}));
+let errors=load('errors',[]),mode=0,turns=[],state='idle',level=0,run=0,abort=null,rec=null,spent=new Set();
+
+const TEXT={idle:'Toque para falar',listening:'Ouvindo... toque para enviar',thinking:'Pensando... toque para cancelar',speaking:'Falando... toque para interromper'};
+function set(s,msg){state=s;$('mic').dataset.s=s;$('status').textContent=msg||TEXT[s];$('mic').setAttribute('aria-label',TEXT[s])}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function add(e){$('log').append(e);$('log').scrollTop=$('log').scrollHeight;return e}
+function bot(text){
+  const r=el('div','row'),b=el('button');
+  b.setAttribute('aria-label','Ouvir de novo');
+  b.innerHTML='<svg width="21" height="20" viewBox="0 0 30 28"><path d="M2 12v4M8.500 8v12M15 2v24M21.500 8v12M28 12v4"/></svg>';
+  b.onclick=()=>{stopAll();speak(text,false)};
+  r.append(b,el('div','bot',text));add(r);
+}
+function fixCard(c){
+  const d=el('div','fix');d.append(el('small','','Você disse: '+c.original));
+  d.append(el('b','',c.better));if(c.why)d.append(el('p','',c.why));add(d);
+}
+function fail(t){add(el('div','err',t))}
+
+function reset(){
+  stopAll();turns=[{role:'model',parts:[{text:MODES[mode][1]}]}];
+  $('log').replaceChildren();bot(MODES[mode][1]);
+}
+function chips(){
+  $('chips').replaceChildren(...MODES.map((m,i)=>{const b=el('button','',m[0]);b.setAttribute('aria-pressed',i===mode);b.onclick=()=>{mode=i;chips();reset()};return b}));
+}
+
+/* ---------- microfone ---------- */
+let ctx;
+function unlock(){
+  ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
+  if(window.speechSynthesis&&!unlock.done){unlock.done=true;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}
+}
+async function listen(){
+  const id=++run;
+  if(!navigator.mediaDevices?.getUserMedia){set('idle');return fail('O microfone só funciona com a página aberta por um endereço https. Por enquanto, use "Prefiro digitar".')}
+  set('listening','Abrindo o microfone...');
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+  catch{if(id===run){set('idle');fail('Sem acesso ao microfone. Abra a página direto no Safari ou no Chrome e toque em Permitir.')}return}
+  if(id!==run)return stream.getTracks().forEach(t=>t.stop());
+  await ctx.resume();
+  const src=ctx.createMediaStreamSource(stream),node=ctx.createScriptProcessor(4096,1,1),chunks=[];
+  const t0=performance.now(),pause=mode===1?2600:1700;
+  let floor=.02,spoke=0,last=0,n=0;
+  rec={stop(send){
+    rec=null;node.onaudioprocess=null;src.disconnect();node.disconnect();stream.getTracks().forEach(t=>t.stop());level=0;
+    if(send&&spoke>2)ask({audio:wav(chunks,ctx.sampleRate)});
+    else if(send)set('idle','Não ouvi nada. Toque e tente de novo');
+  }};
+  node.onaudioprocess=e=>{
+    const d=e.inputBuffer.getChannelData(0);chunks.push(new Float32Array(d));
+    let s=0;for(const x of d)s+=x*x;const v=Math.sqrt(s/d.length),now=performance.now();
+    level=Math.min(1,v*9);n++;
+    if(v<floor)floor=v;else floor=Math.min(.02,floor*1.01);
+    if(v>Math.max(.01,floor*3)){spoke++;last=now}
+    if(spoke<=2&&chunks.length>8&&now-last>1500)chunks.splice(0,chunks.length-8);
+    if(spoke>2&&now-last>pause||now-t0>90000||spoke<=2&&now-t0>15000)rec?.stop(true);
+  };
+  src.connect(node);node.connect(ctx.destination);
+  set('listening');
+}
+function wav(chunks,rate){
+  const len=chunks.reduce((a,c)=>a+c.length,0),all=new Float32Array(len);let o=0;
+  for(const c of chunks){all.set(c,o);o+=c.length}
+  const step=rate/16000,n=Math.floor(len/step),v=new DataView(new ArrayBuffer(44+n*2));
+  const str=(p,s)=>[...s].forEach((c,i)=>v.setUint8(p+i,c.charCodeAt(0)));
+  str(0,'RIFF');v.setUint32(4,36+n*2,true);str(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){
+    const a=Math.floor(i*step),b=Math.max(a+1,Math.floor((i+1)*step));let s=0;
+    for(let j=a;j<b;j++)s+=all[j]||0;
+    v.setInt16(44+i*2,Math.max(-1,Math.min(1,s/(b-a)))*32767,true);
+  }
+  const u=new Uint8Array(v.buffer);let bin='';
+  for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode(...u.subarray(i,i+32768));
+  return btoa(bin);
+}
+
+/* ---------- Gemini ---------- */
+function rules(){return `You are a warm, lively English conversation partner for a Brazilian adult. Speaking level: ${cfg.level}. The student reads and writes well but struggles to speak.
+Activity: ${MODES[mode][2]}
+The student can change the activity at any time by asking, for example for a story, a text to read or another topic.
+Rules:
+- "heard": exact transcript of what the student said, mistakes included. If the audio is unintelligible, use "" and ask them to repeat. Never invent words.
+- "reply": 1 to 3 short spoken sentences in natural English for their level, usually ending with a question. Plain text, no markdown or emoji.
+- "reading": only when the student should read or asked for a story, article or news. 50 to 90 words in English, otherwise "". You have no access to today's news: if asked for news, write a news-style practice text and say in "reply" that it is made up.
+- "better": if there was a real grammar, vocabulary or clear pronunciation mistake, the single most useful corrected sentence. Otherwise "". Ignore punctuation, capitals and small slips.
+- "why": when "better" is filled, one short explanation in Brazilian Portuguese. For pronunciation, only mention what you clearly heard.
+- If the student speaks Portuguese, answer in simple English and put the English version of what they said in "better".
+${errors.length?'Recent mistakes to revisit naturally when it fits:\n'+errors.slice(0,8).map(e=>`- "${e.original}" -> "${e.better}"`).join('\n'):''}`}
+const S={type:'STRING'};
+async function call(parts,signal){
+  let lastErr;
+  for(const m of MODELS){
+    if(spent.has(m))continue;
+    for(const think of [true,false]){
+      const generationConfig={responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{heard:S,reply:S,reading:S,better:S,why:S},required:['heard','reply','reading','better','why']}};
+      if(think)generationConfig.thinkingConfig={thinkingLevel:'low'};
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':cfg.key},
+        body:JSON.stringify({systemInstruction:{parts:[{text:rules()}]},contents:[...turns.slice(-14),{role:'user',parts}],generationConfig})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok){
+        const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+        try{const a=JSON.parse(t);if(a.reply)return a}catch{}
+        lastErr={status:0};break;
+      }
+      const msg=j.error?.message||'';lastErr={status:r.status,msg};
+      if(r.status===401||r.status===403||/api.?key/i.test(msg))throw{auth:true,msg};
+      if(r.status===400&&think)continue;
+      if(r.status===404||r.status===429&&/per.?day|limit: 0/i.test(JSON.stringify(j)))spent.add(m);
+      break;
+    }
+  }
+  throw lastErr||{status:429};
+}
+async function ask({audio,text}){
+  if(!cfg.key){set('idle');return panel(true)}
+  const id=++run;set('thinking');abort=new AbortController();
+  if(text)add(el('div','me',text));
+  try{
+    const a=await call(audio?[{inlineData:{mimeType:'audio/wav',data:audio}}]:[{text}],abort.signal);
+    if(id!==run)return;
+    const said=text||a.heard||'';
+    if(audio&&said)add(el('div','me',said));
+    if(a.better&&said&&a.better.trim()!==said.trim()){
+      const c={original:said,better:a.better,why:a.why};fixCard(c);
+      errors=[c,...errors].slice(0,30);save('errors',errors);
+    }
+    bot(a.reply);
+    if(a.reading){const d=el('div','read');d.append(el('small','','Leia em voz alta'),a.reading);add(d)}
+    turns.push({role:'user',parts:[{text:said||'(inaudible)'}]},{role:'model',parts:[{text:a.reply+(a.reading?'\n[Text shown to read]\n'+a.reading:'')}]});
+    speak(a.reply,!!audio&&cfg.auto);
+  }catch(e){
+    if(id!==run)return;set('idle');
+    if(e.auth){fail('O Google recusou a chave. Confira nos ajustes. '+(e.msg||''));panel(true)}
+    else if(e.status===429)fail('Limite gratuito do Gemini atingido. Espere um minuto. Se continuar, a cota diária volta à meia-noite no horário do Pacífico.');
+    else if(e.status>=500)fail('O Gemini está sobrecarregado agora. Tente de novo em instantes.');
+    else if(e.status)fail(`O Gemini recusou o pedido (${e.status}). ${e.msg||''}`);
+    else fail('Não consegui falar com o Gemini. Verifique a internet e tente de novo.');
+  }
+}
+
+/* ---------- voz ---------- */
+function voice(){
+  const v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));
+  return v.find(x=>/natural|premium|enhanced|google/i.test(x.name))||v.find(x=>/samantha|ava|aria/i.test(x.name))||v[0];
+}
+async function speak(text,then){
+  const id=++run,done=()=>{if(id!==run)return;level=0;then?listen():set('idle')};
+  if(!window.speechSynthesis)return done();
+  set('speaking');speechSynthesis.cancel();
+  for(const part of text.match(/[^.!?\n]+[.!?]*/g)||[text]){
+    if(id!==run)return;if(!part.trim())continue;
+    await new Promise(ok=>{
+      const u=new SpeechSynthesisUtterance(part.trim());u.lang='en-US';u.rate=+cfg.rate;const v=voice();if(v)u.voice=v;
+      const t=setTimeout(ok,4000+part.length*150);
+      speak.u=u;u.onend=u.onerror=()=>{clearTimeout(t);ok()};speechSynthesis.speak(u);
+    });
+  }
+  done();
+}
+function stopAll(){run++;abort?.abort();rec?.stop(false);window.speechSynthesis?.cancel();level=0;set('idle')}
+
+/* ---------- controles ---------- */
+$('mic').onclick=()=>{
+  if(!cfg.key)return panel(true);
+  unlock();
+  if(state==='listening')return rec?rec.stop(true):stopAll();
+  if(state==='thinking')return stopAll();
+  if(state==='speaking')stopAll();
+  listen();
+};
+$('restart').onclick=reset;
+$('gear').onclick=()=>{stopAll();panel(true)};
+$('typeBtn').onclick=()=>{const f=$('typeForm');f.hidden=!f.hidden;$('typeBtn').textContent=f.hidden?'Prefiro digitar':'Fechar teclado';if(!f.hidden)$('typed').focus()};
+$('typeForm').onsubmit=e=>{e.preventDefault();const t=$('typed').value.trim();if(!t)return;if(!cfg.key)return panel(true);unlock();stopAll();$('typed').value='';ask({text:t})};
+function panel(open){
+  $('panel').hidden=!open;if(!open)return;
+  $('ptitle').textContent=cfg.key?'Ajustes':'Conecte o seu Gemini';$('steps').hidden=!!cfg.key;
+  $('key').value=cfg.key;$('level').value=cfg.level;$('rate').value=cfg.rate;$('auto').checked=cfg.auto;
+  $('errBox').hidden=!errors.length;
+  $('errors').replaceChildren(...errors.map(e=>{const l=el('li');l.append(el('s','',e.original),el('br'),el('span','',e.better));return l}));
+}
+$('setup').onsubmit=e=>{
+  e.preventDefault();const k=$('key').value.trim();if(!k)return $('key').focus();
+  Object.assign(cfg,{key:k,level:$('level').value,rate:$('rate').value,auto:$('auto').checked});save('cfg',cfg);spent.clear();panel(false);
+};
+$('clearErr').onclick=()=>{errors=[];save('errors',errors);panel(true)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state!=='idle')stopAll()});
+
+/* ---------- ondas ---------- */
+const cv=$('wave'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');let amp=.25;
+function draw(t){
+  const w=cv.clientWidth,h=cv.clientHeight,r=devicePixelRatio||1;
+  if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+  g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+  const goal=state==='listening'?.25+level*1.1:state==='speaking'?.55+.25*Math.sin(t/170):.25;amp+=(goal-amp)*.15;
+  const mid=$('mic').offsetTop+$('mic').offsetHeight/2,gap=$('mic').offsetWidth/2+6,c=state==='speaking'?'63,217,232':'46,232,138';
+  for(let k=0;k<3;k++){
+    const gr=g.createLinearGradient(0,0,w,0),a=.75-k*.22;
+    gr.addColorStop(0,`rgba(${c},0)`);gr.addColorStop(.3,`rgba(${c},${a})`);gr.addColorStop(.7,`rgba(${c},${a})`);gr.addColorStop(1,`rgba(${c},0)`);
+    g.strokeStyle=gr;g.lineWidth=2-k*.4;g.beginPath();
+    for(let x=0,pen=false;x<=w;x+=3){
+      const d=Math.abs(x-w/2);if(d<gap){pen=false;continue}
+      const env=Math.sin(Math.PI*Math.min(1,(d-gap)/(w/2-gap))),y=mid+Math.sin(x/30+t/600*(1+k*.3)+k)*env*amp*42;
+      pen?g.lineTo(x,y):g.moveTo(x,y);pen=true;
+    }
+    g.stroke();
+  }
+  if(!still.matches)requestAnimationFrame(draw);
+}
+chips();reset();requestAnimationFrame(draw);window.speechSynthesis?.getVoices();
+if(!cfg.key)panel(true);
+}
+</script>
+</body>
+</html>
