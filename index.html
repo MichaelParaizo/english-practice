@@ -26,6 +26,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #chips button{flex:none;border:1px solid var(--line);border-radius:22px;padding:0 15px;font-size:15px;color:var(--soft)}
 #chips [aria-pressed=true]{border-color:var(--green);color:var(--ink);background:#0a2a1f}
 #log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+#log>*{flex:none}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;margin-right:24px}
 .row>button{width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--green);padding:0}
 .bot{justify-self:start;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(20deg,var(--green),#26383e 45%) border-box;border:1px solid transparent;border-radius:18px;padding:13px 17px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -36,16 +37,32 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .fix b{font-weight:600;color:var(--mint)}
 .fix p{margin:4px 0 0;font-size:15px;color:#c9d3d2}
 .err{color:var(--warn);font-size:15px;text-align:center;padding:0 12px}
-footer{position:relative;text-align:center;padding:4px 16px 14px}
-#wave{position:absolute;left:0;top:0;width:100%;height:150px;pointer-events:none}
-#mic{position:relative;width:112px;height:112px;margin:19px auto 14px;border-radius:50%;display:grid;place-items:center;border:4px solid var(--green);background:radial-gradient(circle,#01090a 35%,#04301f);box-shadow:0 0 34px #18d97a66,inset 0 0 22px #18d97a55;transition:transform .15s}
+footer{position:relative;text-align:center;padding:4px 16px 12px}
+#wave{position:absolute;left:0;top:0;width:100%;height:116px;pointer-events:none}
+#mic{position:relative;width:92px;height:92px;margin:12px auto 8px;border-radius:50%;display:grid;place-items:center;border:4px solid var(--green);background:radial-gradient(circle,#01090a 35%,#04301f);box-shadow:0 0 34px #18d97a66,inset 0 0 22px #18d97a55;transition:transform .15s}
 #mic[data-s=thinking]{border-color:#3a5a55;border-top-color:var(--mint);animation:spin 1s linear infinite}
 #mic[data-s=thinking] svg{animation:spin 1s linear infinite reverse}
 #mic[data-s=speaking]{border-color:#3fd9e8;box-shadow:0 0 34px #3fd9e866,inset 0 0 22px #3fd9e844}
 @keyframes spin{to{rotate:360deg}}
 #status{color:var(--soft);margin:0;min-height:25px}
-#typeBtn{color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:4px}
-#typeForm{display:flex;gap:8px;margin-top:6px}
+#typeForm{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;margin-top:8px}
+#typeForm .go{padding:0 16px}
+#voz{padding:0;display:grid;place-items:center;color:var(--soft)}#voz[aria-pressed=true]{color:var(--green)}#voz[aria-pressed=true] .off,#voz[aria-pressed=false] .on{display:none}
+#quick{display:flex;gap:8px;overflow-x:auto;padding:6px 16px;scrollbar-width:none}
+#quick button{flex:none;background:#0a1a1c;border:1px solid var(--line);border-radius:22px;padding:0 15px;font-size:15px}
+.w{cursor:pointer;border-radius:4px}.w:active,.w.on{background:#1c5a44}
+.quad{border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#071014}
+.quad .cap{background:#ffe9a8;color:#1b1605;padding:10px 14px;font-size:17px;line-height:1.45}
+.quad .cap b{font-weight:600}
+.quad .art{font-size:58px;line-height:1.25;text-align:center;padding:16px 8px 6px;background:linear-gradient(#17606b,#0c3036)}
+.quad .say{background:#0c3036;padding:6px 14px 16px;display:grid;gap:10px}
+.quad .say p{margin:0;background:#fff;color:#10181b;border-radius:18px;padding:9px 15px;justify-self:start;max-width:88%}
+.quad .say p:nth-child(even){justify-self:end}
+.quad .say small{display:block;font-size:13px;color:#46585e}
+.quad .w:active,.quad .w.on{background:#a6efcb}
+.word{border:1px solid #28606a;background:#07191d;border-radius:18px;padding:13px 17px}
+.word b{font-weight:600;font-size:19px;color:#7fe3ee}.word p{margin:4px 0 0}.word i{color:#c9d3d2}
+.typing footer>:not(#typeForm),.typing #chips{display:none}
 input,select{width:100%;height:48px;background:#0a1317;border:1px solid var(--line);border-radius:12px;padding:0 14px}
 .go{flex:none;background:var(--green);color:#00170c;font-weight:600;border-radius:12px;padding:0 20px;min-height:48px}
 #panel{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:2;padding:calc(18px + env(safe-area-inset-top)) 20px 32px}
@@ -59,7 +76,7 @@ li{margin:6px 0}a{color:var(--mint)}
 .check{display:flex;gap:12px;align-items:center}.check input{width:22px;height:22px;accent-color:var(--green)}
 #panel .go{width:100%;margin-top:22px}
 #errors{list-style:none;padding:0}#errors li{border-top:1px solid var(--line);padding:10px 0;margin:0}#errors s{color:var(--soft)}
-@media(max-height:640px){#mic{width:88px;height:88px;margin:12px auto 8px}#wave{height:112px}}
+@media(max-height:640px){#mic{width:72px;height:72px;margin:8px auto 4px}#wave{height:88px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -72,12 +89,12 @@ li{margin:6px 0}a{color:var(--mint)}
   </header>
   <div id="chips" role="group" aria-label="Tipo de treino"></div>
   <main id="log" aria-live="polite"></main>
+  <div id="quick" role="group" aria-label="Pedidos rápidos"></div>
   <footer>
     <canvas id="wave" aria-hidden="true"></canvas>
     <button id="mic" data-s="idle" aria-label="Falar"><svg width="44" height="44" viewBox="0 0 24 24"><rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/></svg></button>
     <p id="status" aria-live="polite">Toque para falar</p>
-    <button id="typeBtn">Prefiro digitar</button>
-    <form id="typeForm" hidden><input id="typed" aria-label="Sua mensagem em inglês" placeholder="Type in English..." autocomplete="off"><button class="go">Enviar</button></form>
+    <form id="typeForm"><button type="button" id="voz" aria-label="Voz da IA" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button><input id="typed" aria-label="Escreva sua mensagem" placeholder="Escreva aqui..." autocomplete="off" enterkeyhint="send"><button class="go">Enviar</button></form>
   </footer>
 </div>
 
@@ -98,6 +115,7 @@ li{margin:6px 0}a{color:var(--mint)}
     <select id="rate"><option value="0.8">Devagar</option><option value="0.95">Normal</option><option value="1.1">Rápida</option></select>
     <label class="check"><input id="auto" type="checkbox"> Conversa contínua: voltar a ouvir sozinho depois da resposta</label>
     <button class="go">Salvar e praticar</button>
+    <p class="note" id="speed"></p>
   </form>
   <section id="errBox" hidden><h3>Correções recentes</h3><p class="note">O professor usa esta lista para retomar seus pontos fracos.</p><ul id="errors"></ul><button id="clearErr">Apagar lista</button></section>
 </div></div>
@@ -108,28 +126,44 @@ const $=i=>document.getElementById(i);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('ep_'+k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem('ep_'+k,JSON.stringify(v))}catch{}};
 
-// Tentados nesta ordem: se um atinge o limite gratuito ou sai do ar, usa o próximo.
-const MODELS=['gemini-3.8-flash','gemini-helium','gemini-3.5-flash-lite'];
+// Do mais rápido ao mais pesado: se um demora, atinge o limite gratuito ou sai do ar, usa o próximo.
+const MODELS=['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-helium'];
 const MODES=[
  ['Conversa livre',"Let’s practice English.\nWhat did you do today?",'Free conversation about whatever the student wants.'],
+ ['Quadrinhos',"Let’s read a comic story.\nWhat should it be about?",'Comic story, told one panel at a time. Every time the story starts or moves on, fill "panel" with exactly ONE new panel and make "reply" one very short sentence. Keep the same characters and plot, build curiosity, and end the story after about 8 panels, then offer a new one. Invent original characters, never known ones. If the student asks about a word or the plot, answer that and leave "panel" null until they want to continue.'],
  ['Ler em voz alta',"Let’s read together.\nWhat topic do you like?",'Reading practice. Put a short text of 50 to 90 words in "reading" about the topic the student wants. They read it aloud. Then comment on what was read wrong or skipped, ask one question about the text, and later offer a new text.'],
  ['Entrevista',"Welcome to the interview.\nTell me about yourself.",'Job interview simulation for a QA / test automation position. You are the interviewer. Ask one realistic question at a time and react to the answers.'],
  ['Dia a dia',"Hi! You are at a coffee shop.\nWhat would you like?",'Role-play everyday situations: coffee shop, airport, hotel, doctor, small talk. Change the scene when one is finished.'],
  ['Reunião de TI',"Good morning, team.\nWhat are you working on?",'Role-play a daily stand-up with an international software team. You are a teammate. Use vocabulary about bugs, tests, releases and deadlines.']
 ];
-const cfg=Object.assign({key:'',level:'intermediate (B1)',rate:'0.95',auto:true},load('cfg',{}));
+const QUICK={
+ inicio:[['Me surpreenda','Surprise me!'],['Mistério','A mystery story, please.'],['Comédia','A funny story, please.'],['Ficção científica','A science fiction story, please.']],
+ quadro:[['Próximo quadro','Next panel, please.'],['Explica em português','Explain the last panel to me in Portuguese.'],['Mais fácil','Tell the last panel again with easier words.']],
+ geral:[['Não entendi','I did not understand. Say it in an easier way and explain it in Portuguese.'],['Como eu respondo?','Give me an example of how I could answer.'],['Muda de assunto','Let us change the subject.']]
+};
+const cfg=Object.assign({key:'',level:'intermediate (B1)',rate:'0.95',auto:true,voz:true},load('cfg',{}));
 let errors=load('errors',[]),mode=0,turns=[],state='idle',level=0,run=0,abort=null,rec=null,spent=new Set();
 
 const TEXT={idle:'Toque para falar',listening:'Ouvindo... toque para enviar',thinking:'Pensando... toque para cancelar',speaking:'Falando... toque para interromper'};
 function set(s,msg){state=s;$('mic').dataset.s=s;$('status').textContent=msg||TEXT[s];$('mic').setAttribute('aria-label',TEXT[s])}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
 function add(e){$('log').append(e);$('log').scrollTop=$('log').scrollHeight;return e}
+// Cada palavra em inglês vira tocável, para pedir o significado.
+function words(node,text){for(const p of text.split(/([A-Za-z]+(?:[’'-][A-Za-z]+)*)/))node.append(/^[A-Za-z]/.test(p)?el('span','w',p):p);return node}
+function quick(k){$('quick').replaceChildren(...QUICK[k].map(([a,b])=>{const e=el('button','',a);e.onclick=()=>send(b,a);return e}))}
+function quad(p){
+  const d=el('div','quad'),c=el('div','cap');if(p.title)c.append(el('b','',p.title),el('br'));words(c,p.scene||'');d.append(c);
+  if(p.art)d.append(el('div','art',p.art));
+  if(p.lines?.length){const y=el('div','say');for(const l of p.lines){const q=el('p');q.append(el('small','',l.who));y.append(words(q,l.text||''))}d.append(y)}
+  add(d);$('log').scrollTop=d.offsetTop-$('log').offsetTop-8;
+}
+function wordCard(w){const d=el('div','word');d.append(el('b','',w.term),el('p','',w.meaning));if(w.example){const p=el('p');p.append(words(el('i'),w.example));d.append(p)}add(d)}
 function bot(text){
   const r=el('div','row'),b=el('button');
   b.setAttribute('aria-label','Ouvir de novo');
   b.innerHTML='<svg width="21" height="20" viewBox="0 0 30 28"><path d="M2 12v4M8.500 8v12M15 2v24M21.500 8v12M28 12v4"/></svg>';
   b.onclick=()=>{stopAll();speak(text,false)};
-  r.append(b,el('div','bot',text));add(r);
+  r.append(b,words(el('div','bot'),text));add(r);
 }
 function fixCard(c){
   const d=el('div','fix');d.append(el('small','','Você disse: '+c.original));
@@ -139,7 +173,7 @@ function fail(t){add(el('div','err',t))}
 
 function reset(){
   stopAll();turns=[{role:'model',parts:[{text:MODES[mode][1]}]}];
-  $('log').replaceChildren();bot(MODES[mode][1]);
+  $('log').replaceChildren();bot(MODES[mode][1]);quick(mode===1?'inicio':'geral');
 }
 function chips(){
   $('chips').replaceChildren(...MODES.map((m,i)=>{const b=el('button','',m[0]);b.setAttribute('aria-pressed',i===mode);b.onclick=()=>{mode=i;chips();reset()};return b}));
@@ -153,15 +187,15 @@ function unlock(){
 }
 async function listen(){
   const id=++run;
-  if(!navigator.mediaDevices?.getUserMedia){set('idle');return fail('O microfone só funciona com a página aberta por um endereço https. Por enquanto, use "Prefiro digitar".')}
-  set('listening','Abrindo o microfone...');
+  if(!navigator.mediaDevices?.getUserMedia){set('idle');return fail('O microfone só funciona com a página aberta por um endereço https. Por enquanto, use o campo de texto.')}
+  set('listening','Abrindo o microfone...');sound('play-and-record');
   let stream;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
   catch{if(id===run){set('idle');fail('Sem acesso ao microfone. Abra a página direto no Safari ou no Chrome e toque em Permitir.')}return}
   if(id!==run)return stream.getTracks().forEach(t=>t.stop());
   await ctx.resume();
   const src=ctx.createMediaStreamSource(stream),node=ctx.createScriptProcessor(4096,1,1),chunks=[];
-  const t0=performance.now(),pause=mode===1?2600:1700;
+  const t0=performance.now(),pause=mode===2?2400:1400;
   let floor=.02,spoke=0,last=0,n=0;
   rec={stop(send){
     rec=null;node.onaudioprocess=null;src.disconnect();node.disconnect();stream.getTracks().forEach(t=>t.stop());level=0;
@@ -204,80 +238,123 @@ The student can change the activity at any time by asking, for example for a sto
 Rules:
 - "heard": exact transcript of what the student said, mistakes included. If the audio is unintelligible, use "" and ask them to repeat. Never invent words.
 - "reply": 1 to 3 short spoken sentences in natural English for their level, usually ending with a question. Plain text, no markdown or emoji.
-- "reading": only when the student should read or asked for a story, article or news. 50 to 90 words in English, otherwise "". You have no access to today's news: if asked for news, write a news-style practice text and say in "reply" that it is made up.
+- "reading": only when the student should read aloud or asked for an article or news. 50 to 90 words in English, otherwise "". You have no access to today's news: if asked for news, write a news-style practice text and say in "reply" that it is made up.
 - "better": if there was a real grammar, vocabulary or clear pronunciation mistake, the single most useful corrected sentence. Otherwise "". Ignore punctuation, capitals and small slips.
 - "why": when "better" is filled, one short explanation in Brazilian Portuguese. For pronunciation, only mention what you clearly heard.
-- If the student speaks Portuguese, answer in simple English and put the English version of what they said in "better".
+- "panel": one comic panel, only in a comic story, which can be requested in any activity. Otherwise null. "title": story title, first panel only. "scene": 1 or 2 short narration sentences. "art": 2 to 4 emoji that draw the scene. "lines": 1 to 3 short speech lines with "who" and "text".
+- "word": when the student asks what a word or expression means. "term", "meaning": short explanation in Brazilian Portuguese for this context, "example": one simple English sentence. Otherwise null. Then "reply" is one short sentence.
+- The student may write or speak in Portuguese to ask for help, a story or an explanation: just do it, with no correction. If they are trying to answer you and use Portuguese, put the English version in "better".
 ${errors.length?'Recent mistakes to revisit naturally when it fits:\n'+errors.slice(0,8).map(e=>`- "${e.original}" -> "${e.better}"`).join('\n'):''}`}
-const S={type:'STRING'};
-async function call(parts,signal){
-  let lastErr;
+const S={type:'STRING'},obj=(p,x)=>({type:'OBJECT',properties:p,required:Object.keys(p),propertyOrdering:Object.keys(p),...x});
+const SCHEMA=obj({heard:S,reply:S,better:S,why:S,reading:S,word:obj({term:S,meaning:S,example:S},{nullable:true}),panel:obj({title:S,scene:S,art:S,lines:{type:'ARRAY',items:obj({who:S,text:S})}},{nullable:true})});
+const thinkOk={};let lastInfo='';
+function field(t,k){const m=t.match(new RegExp('"'+k+'"\\s*:\\s*("(?:[^"\\\\]|\\\\.)*")'));if(m)try{return JSON.parse(m[1])}catch{}}
+async function call(parts,history,signal,partial){
+  let lastErr;const t0=performance.now();
   for(const m of MODELS){
     if(spent.has(m))continue;
-    for(const think of [true,false]){
-      const generationConfig={responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{heard:S,reply:S,reading:S,better:S,why:S},required:['heard','reply','reading','better','why']}};
-      if(think)generationConfig.thinkingConfig={thinkingLevel:'low'};
-      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':cfg.key},
-        body:JSON.stringify({systemInstruction:{parts:[{text:rules()}]},contents:[...turns.slice(-14),{role:'user',parts}],generationConfig})});
-      const j=await r.json().catch(()=>({}));
-      if(r.ok){
-        const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
-        try{const a=JSON.parse(t);if(a.reply)return a}catch{}
+    for(const think of thinkOk[m]!==undefined?[thinkOk[m]]:['minimal','low','']){
+      const ac=new AbortController(),stop=()=>ac.abort();signal.addEventListener('abort',stop);
+      let slow=false;const timer=setTimeout(()=>{slow=true;ac.abort()},m===MODELS.at(-1)?30000:9000);
+      try{
+        const generationConfig={responseMimeType:'application/json',responseSchema:SCHEMA};
+        if(think)generationConfig.thinkingConfig={thinkingLevel:think};
+        const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:streamGenerateContent?alt=sse`,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','x-goog-api-key':cfg.key},
+          body:JSON.stringify({systemInstruction:{parts:[{text:rules()}]},contents:[{role:'user',parts:[{text:'Hello!'}]},...history,{role:'user',parts}],generationConfig})});
+        if(!r.ok){
+          const j=await r.json().catch(()=>({})),e=j.error||j[0]?.error||{},msg=e.message||'';lastErr={status:r.status,msg};
+          if(r.status===401||r.status===403||/api.?key/i.test(msg))throw{auth:true,msg};
+          if(r.status===400&&think)continue;
+          if(r.status===404||r.status===429&&/per.?day|limit: 0/i.test(JSON.stringify(j)))spent.add(m);
+          break;
+        }
+        thinkOk[m]=think;
+        const rd=r.body.getReader(),dec=new TextDecoder();let buf='',txt='';
+        for(;;){
+          const {done,value}=await rd.read();buf+=dec.decode(value||new Uint8Array(),{stream:!done});
+          const ls=buf.split('\n');buf=done?'':ls.pop();
+          for(const l of ls)if(l.startsWith('data:'))try{
+            for(const p of JSON.parse(l.slice(5)).candidates?.[0]?.content?.parts||[])if(!p.thought&&p.text)txt+=p.text;
+          }catch{}
+          if(txt)clearTimeout(timer);
+          const reply=field(txt,'reply');
+          if(reply){if(!lastInfo.startsWith(t0+'|'))lastInfo=t0+'|Última resposta: '+((performance.now()-t0)/1000).toFixed(1).replace('.',',')+' s ('+m+')';partial({heard:field(txt,'heard')||'',reply})}
+          if(done)break;
+        }
+        try{const a=JSON.parse(txt);if(a.reply)return a}catch{}
+        const reply=field(txt,'reply');if(reply)return{heard:field(txt,'heard'),reply};
         lastErr={status:0};break;
-      }
-      const msg=j.error?.message||'';lastErr={status:r.status,msg};
-      if(r.status===401||r.status===403||/api.?key/i.test(msg))throw{auth:true,msg};
-      if(r.status===400&&think)continue;
-      if(r.status===404||r.status===429&&/per.?day|limit: 0/i.test(JSON.stringify(j)))spent.add(m);
-      break;
+      }catch(e){
+        if(signal.aborted||e.auth)throw e;
+        lastErr=slow?{status:504}:{status:0};break;
+      }finally{clearTimeout(timer);signal.removeEventListener('abort',stop)}
     }
   }
   throw lastErr||{status:429};
 }
-async function ask({audio,text}){
+function send(text,label){if(!cfg.key)return panel(true);unlock();stopAll();ask({text,label})}
+async function ask({audio,text,label}){
   if(!cfg.key){set('idle');return panel(true)}
-  const id=++run;set('thinking');abort=new AbortController();
-  if(text)add(el('div','me',text));
+  const id=++run,T=turns;set('thinking');abort=new AbortController();
+  const late=setTimeout(()=>{if(id===run&&state==='thinking')$('status').textContent='O Gemini está demorando. Toque para cancelar'},6000);
+  if(text)add(el('div','me',label||text));
+  let got=null,end;const finished=new Promise(r=>end=r);
+  const partial=p=>{
+    if(got||id!==run)return;got=p;
+    if(audio&&p.heard)add(el('div','me',p.heard));
+    bot(p.reply);
+    if(cfg.voz)speak(p.reply,!!audio&&cfg.auto,id,finished);
+  };
+  const keep=a=>T.push({role:'user',parts:[{text:text||a.heard||'(inaudible)'}]},{role:'model',parts:[{text:a.reply+(a.reading?'\n[Text shown]\n'+a.reading:'')+(a.panel?'\n[Panel shown]\n'+JSON.stringify(a.panel):'')}]});
   try{
-    const a=await call(audio?[{inlineData:{mimeType:'audio/wav',data:audio}}]:[{text}],abort.signal);
-    if(id!==run)return;
-    const said=text||a.heard||'';
-    if(audio&&said)add(el('div','me',said));
-    if(a.better&&said&&a.better.trim()!==said.trim()){
+    const a=await call(audio?[{inlineData:{mimeType:'audio/wav',data:audio}}]:[{text}],T.slice(-14),abort.signal,partial);
+    keep(a);if(id!==run)return;
+    partial(a);const said=text||a.heard||'';
+    if(!label&&a.better&&said&&a.better.trim()!==said.trim()){
       const c={original:said,better:a.better,why:a.why};fixCard(c);
       errors=[c,...errors].slice(0,30);save('errors',errors);
     }
-    bot(a.reply);
-    if(a.reading){const d=el('div','read');d.append(el('small','','Leia em voz alta'),a.reading);add(d)}
-    turns.push({role:'user',parts:[{text:said||'(inaudible)'}]},{role:'model',parts:[{text:a.reply+(a.reading?'\n[Text shown to read]\n'+a.reading:'')}]});
-    speak(a.reply,!!audio&&cfg.auto);
+    if(a.word?.term)wordCard(a.word);
+    if(a.reading){const d=el('div','read');d.append(el('small','','Leia em voz alta'));add(words(d,a.reading))}
+    if(a.panel?.scene)quad(a.panel);
+    quick(a.panel?.scene||mode===1&&T.some(t=>t.parts[0].text.includes('[Panel shown]'))?'quadro':mode===1?'inicio':'geral');
+    if(!cfg.voz){if(audio&&cfg.auto)listen();else set('idle')}
   }catch(e){
-    if(id!==run)return;set('idle');
+    if(got)keep(got);
+    if(id!==run)return;
+    if(got){if(!cfg.voz)set('idle');return}
+    set('idle');
     if(e.auth){fail('O Google recusou a chave. Confira nos ajustes. '+(e.msg||''));panel(true)}
     else if(e.status===429)fail('Limite gratuito do Gemini atingido. Espere um minuto. Se continuar, a cota diária volta à meia-noite no horário do Pacífico.');
+    else if(e.status===504)fail('O Gemini demorou demais para responder. Tente de novo.');
     else if(e.status>=500)fail('O Gemini está sobrecarregado agora. Tente de novo em instantes.');
     else if(e.status)fail(`O Gemini recusou o pedido (${e.status}). ${e.msg||''}`);
     else fail('Não consegui falar com o Gemini. Verifique a internet e tente de novo.');
-  }
+  }finally{clearTimeout(late);end()}
 }
 
 /* ---------- voz ---------- */
+// No iPhone, 'playback' manda o som para o alto-falante mesmo com o modo silencioso ligado.
+function sound(type){try{if(navigator.audioSession)navigator.audioSession.type=type}catch{}}
 function voice(){
   const v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));
-  return v.find(x=>/natural|premium|enhanced|google/i.test(x.name))||v.find(x=>/samantha|ava|aria/i.test(x.name))||v[0];
+  const own=v.filter(x=>x.localService);
+  return own.find(x=>/natural|premium|enhanced/i.test(x.name))||own.find(x=>/samantha|ava|aria|zira/i.test(x.name))||own[0]||v[0];
 }
-async function speak(text,then){
-  const id=++run,done=()=>{if(id!==run)return;level=0;then?listen():set('idle')};
+async function speak(text,then,id=++run,wait){
+  const done=async()=>{await wait;if(id!==run)return;level=0;then?listen():set('idle')};
   if(!window.speechSynthesis)return done();
-  set('speaking');speechSynthesis.cancel();
+  set('speaking');speechSynthesis.cancel();sound('playback');
+  await new Promise(ok=>setTimeout(ok,150));speechSynthesis.resume();let heard=false;
   for(const part of text.match(/[^.!?\n]+[.!?]*/g)||[text]){
     if(id!==run)return;if(!part.trim())continue;
     await new Promise(ok=>{
       const u=new SpeechSynthesisUtterance(part.trim());u.lang='en-US';u.rate=+cfg.rate;const v=voice();if(v)u.voice=v;
       const t=setTimeout(ok,4000+part.length*150);
-      speak.u=u;u.onend=u.onerror=()=>{clearTimeout(t);ok()};speechSynthesis.speak(u);
+      speak.u=u;u.onstart=()=>{heard=true};u.onend=u.onerror=()=>{clearTimeout(t);ok()};speechSynthesis.speak(u);
     });
   }
+  if(id===run&&!heard&&!speak.warned&&(speak.warned=true))fail('A voz não saiu neste navegador. Toque no círculo ao lado da mensagem para tentar de novo.');
   done();
 }
 function stopAll(){run++;abort?.abort();rec?.stop(false);window.speechSynthesis?.cancel();level=0;set('idle')}
@@ -293,13 +370,25 @@ $('mic').onclick=()=>{
 };
 $('restart').onclick=reset;
 $('gear').onclick=()=>{stopAll();panel(true)};
-$('typeBtn').onclick=()=>{const f=$('typeForm');f.hidden=!f.hidden;$('typeBtn').textContent=f.hidden?'Prefiro digitar':'Fechar teclado';if(!f.hidden)$('typed').focus()};
-$('typeForm').onsubmit=e=>{e.preventDefault();const t=$('typed').value.trim();if(!t)return;if(!cfg.key)return panel(true);unlock();stopAll();$('typed').value='';ask({text:t})};
+$('typeForm').onsubmit=e=>{e.preventDefault();const t=$('typed').value.trim();if(!t)return;if(cfg.key)$('typed').value='';send(t)};
+const vz=()=>$('voz').setAttribute('aria-pressed',cfg.voz);vz();
+$('voz').onclick=()=>{cfg.voz=!cfg.voz;save('cfg',cfg);vz();if(!cfg.voz&&state==='speaking')stopAll()};
+$('log').onclick=e=>{
+  const w=e.target.closest('.w');if(!w||state==='thinking')return;
+  document.querySelector('.w.on')?.classList.remove('on');w.classList.add('on');
+  const box=w.closest('p,.cap,.bot,.read,i');
+  send(`What does "${w.textContent}" mean in this text: "${box.textContent}"`,`O que é “${w.textContent}”?`);
+};
+// Com o teclado aberto, encolhe o app para o campo de texto continuar visível.
+const vv=window.visualViewport;
+function fit(){const k=document.activeElement===$('typed')&&innerWidth<700&&vv&&screen.height-vv.height>screen.height*.32;
+  document.body.classList.toggle('typing',!!k);$('app').style.height=k?vv.height+'px':'';if(k){scrollTo(0,0);$('log').scrollTop=$('log').scrollHeight}}
+vv?.addEventListener('resize',fit);$('typed').onblur=()=>setTimeout(fit,100);
 function panel(open){
   $('panel').hidden=!open;if(!open)return;
   $('ptitle').textContent=cfg.key?'Ajustes':'Conecte o seu Gemini';$('steps').hidden=!!cfg.key;
   $('key').value=cfg.key;$('level').value=cfg.level;$('rate').value=cfg.rate;$('auto').checked=cfg.auto;
-  $('errBox').hidden=!errors.length;
+  $('errBox').hidden=!errors.length;$('speed').textContent=lastInfo.split('|')[1]||'';
   $('errors').replaceChildren(...errors.map(e=>{const l=el('li');l.append(el('s','',e.original),el('br'),el('span','',e.better));return l}));
 }
 $('setup').onsubmit=e=>{
